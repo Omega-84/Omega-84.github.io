@@ -17,8 +17,8 @@
     {% for cert in site.data.certifications %}
     <div class="profile-cert">
       <span class="profile-cert-issuer">Microsoft Certified</span>
-      <span class="profile-cert-name">{{ cert.name }}</span>
-      <span class="profile-cert-code">{{ cert.code }}</span>
+      <span class="profile-cert-name">{{ cert.short }}</span>
+        <span class="profile-cert-code">{{ cert.code }}</span>
     </div>
     {% endfor %}
   </div>

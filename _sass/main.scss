@@ -425,13 +425,6 @@ button {
   line-height: 1.15;
 }
 
-.profile-cert-code {
-  font-family: $serif;
-  font-style: italic;
-  font-size: 1.1rem;
-  color: $brass-soft;
-}
-
 .profile-cta {
   display: flex;
   flex-wrap: wrap;
@@ -1096,9 +1089,9 @@ html.is-world {
   }
 
   .profile-certs {
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    width: 610px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 640px;
     margin-bottom: 14px;
   }
 
@@ -1112,11 +1105,15 @@ html.is-world {
   }
 
   .profile-cert-name {
-    font-size: 1.18rem;
+    font-size: 1.12rem;
+    line-height: 1.2;
   }
 
   .profile-cert-code {
-    font-size: 1.1rem;
+    font-family: $serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: $brass;
   }
 
   .profile-cta {
@@ -1126,6 +1123,50 @@ html.is-world {
     .btn-ghost {
       padding: 12px 26px;
       font-size: 1rem;
+    }
+  }
+
+  /* ---- certifications: three across, with the "coming soon" strip below ---- */
+  #frame-certifications {
+    .cert-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 1.25rem;
+    }
+
+    .cert-card {
+      padding: 1.25rem;
+      box-shadow: none;
+    }
+
+    .cert-name {
+      font-size: 1.7rem;
+    }
+
+    .cert-code {
+      font-size: 1.35rem;
+    }
+
+    .cert-blurb {
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .cert-applied {
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .cert-soon {
+      padding: 0.7rem 1.25rem;
+
+      .cert-name {
+        font-size: 1.4rem;
+      }
+
+      .cert-blurb {
+        font-size: 0.88rem;
+      }
     }
   }
 

@@ -6,11 +6,11 @@
   tags: [Paisabazaar, A/B testing, Growth analytics]
 
 - kicker: Certifications
-  big: "2x"
+  big: "3x"
   label: Microsoft certifications
-  story: Fabric Data Engineer Associate (DP-700) and Azure AI Apps and Agents Developer Associate (AI-103). More on the way.
+  story: Fabric Data Engineer (DP-700), Azure AI Apps and Agents Developer (AI-103) and SQL AI Developer (DP-800). More on the way.
   accent: sky
-  tags: [DP-700, AI-103]
+  tags: [DP-700, AI-103, DP-800]
 
 - kicker: Risk and growth
   big: "-32%"
