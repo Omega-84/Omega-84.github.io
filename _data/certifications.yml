@@ -18,3 +18,17 @@
   code: DP-800
   blurb: Designing and developing AI-enabled database solutions on Microsoft SQL platforms, from T-SQL and security to CI/CD, embeddings and vectors.
   applied: Teaching advanced SQL at Northeastern (window functions, CTEs, stored procedures, indexing) and the SQL layers of my Fabric and dbt pipelines.
+
+- title: "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)"
+  name: Fabric Analytics Engineer Associate
+  short: Fabric Analytics Engineer
+  code: DP-600
+  blurb: Designing and deploying analytics solutions on Microsoft Fabric, from lakehouses and warehouses to semantic models.
+  applied: The lakehouse, warehouse and semantic-model layers of my Fabric pipelines.
+
+- title: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)"
+  name: Power BI Data Analyst Associate
+  short: Power BI Data Analyst
+  code: PL-300
+  blurb: Preparing, modeling and visualizing data with Power BI, including DAX and report design for business users.
+  applied: Self-service dashboards at Paisabazaar that cut product decision time by 80%.
