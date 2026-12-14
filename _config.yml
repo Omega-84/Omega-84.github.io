@@ -34,6 +34,14 @@ defaults:
       path: ""
     values:
       image: /assets/img/headshot.jpg
+  - scope:
+      path: "google3fa2b4870160118c.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "assets/resume.pdf"
+    values:
+      sitemap: false
 
 cv_download_link: /assets/resume.pdf
 show_projects: true
@@ -60,4 +68,5 @@ exclude:
     "master_resume.txt",
     "docs",
     "Varun_Nayyar_Resume.pdf",
+    "CLAUDE.md",
   ]
