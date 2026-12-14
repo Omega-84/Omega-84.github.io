@@ -1,0 +1,62 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "{{ site.url }}/#person",
+  "name": "{{ site.username }}",
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}/assets/img/headshot.jpg",
+  "email": "mailto:{{ site.email }}",
+  "jobTitle": "Data & AI Engineer",
+  "description": {{ site.description | jsonify }},
+  "knowsAbout": [
+    "Data Engineering",
+    "AI Engineering",
+    "Machine Learning",
+    "Business Intelligence",
+    "Microsoft Fabric",
+    "dbt",
+    "Python",
+    "SQL",
+    "Azure",
+    "Power BI"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "US"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/{{ site.linkedin_username }}",
+    "https://github.com/{{ site.github_username }}"{% for cert in site.data.certifications %},
+    {{ cert.url | jsonify }}{% endfor %}
+  ],
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Humanitarians AI",
+    "url": "https://humanitarians.ai/"
+  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Northeastern University",
+      "url": "https://www.northeastern.edu/"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Mumbai"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": "{{ site.url }}/#profile",
+  "url": "{{ site.url }}/",
+  "name": "{{ site.title }} | Data Engineer & AI Engineer (US)",
+  "description": {{ site.description | jsonify }},
+  "mainEntity": { "@id": "{{ site.url }}/#person" },
+  "about": { "@id": "{{ site.url }}/#person" }
+}
+</script>

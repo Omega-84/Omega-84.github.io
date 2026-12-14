@@ -1,9 +1,11 @@
 ### SITE SETTINGS ###
 
 title: Varun Nayyar
-description: Data & AI Engineer. Production pipelines, ML models, and BI systems that move business numbers.
+tagline: Data Engineer & AI Engineer (US)
+description: Varun Nayyar is a Data Engineer and AI Engineer in the United States. 3.5+ years building production pipelines, ML models, and BI systems, including scaling a credit product from $1.2M to $11M ARR.
 baseurl: ""
 url: "https://omega-84.github.io"
+lang: en_US
 
 username: Varun Nayyar
 email: varunnayyar2084@gmail.com
@@ -11,10 +13,27 @@ github_username: Omega-84
 linkedin_username: varun-nayyar-ml
 
 headline: Data & AI Engineer
-tagline: I build production pipelines, ML models, and BI systems that move business numbers.
+tagline_site: I build production pipelines, ML models, and BI systems that move business numbers.
 years_experience: 3.5+ years industry
-availability: Boston, MA · Open to relocate · Available immediately
-summary: I build ML models and data pipelines that move business numbers. Today an AI Engineer at Humanitarians AI; before that a Data Scientist at Paisabazaar, where my models helped scale a credit product from $1.2M to $11M ARR.
+availability: United States · Open to relocate · Available immediately
+summary: Varun Nayyar is a Data & AI Engineer in the US. Currently AI Engineer at Humanitarians AI. Previously Data Scientist at Paisabazaar, where models helped scale a credit product from $1.2M to $11M ARR with +28% acquisition and -32% loan defaults.
+
+# jekyll-seo-tag
+logo: /assets/img/headshot.jpg
+author:
+  name: Varun Nayyar
+  url: https://www.linkedin.com/in/varun-nayyar-ml
+social:
+  name: Varun Nayyar
+  links:
+    - https://www.linkedin.com/in/varun-nayyar-ml
+    - https://github.com/Omega-84
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/img/headshot.jpg
 
 cv_download_link: /assets/resume.pdf
 show_projects: true
