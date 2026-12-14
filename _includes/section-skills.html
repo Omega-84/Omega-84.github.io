@@ -1,14 +1,12 @@
 <div class="section-inner">
   <header class="section-head">
-    <span class="section-label">[Skills]</span>
     <h2 class="section-title">Skills</h2>
-    <p class="section-lead">Toolkit grouped by how hiring managers scan — lens highlights what matches.</p>
   </header>
 
   <div class="skills-grid">
     {% for group in site.data.skills %}
     <div class="skill-group" data-lenses="{{ group.lenses | join: ' ' }}">
-      <h3 class="skill-label">[{{ group.label }}]</h3>
+      <h3 class="skill-label">{{ group.label }}</h3>
       <div class="token-row">
         {% for item in group.items %}
         <span class="token">{{ item }}</span>
