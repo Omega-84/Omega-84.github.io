@@ -1,22 +1,21 @@
-<div class="panel-body">
-  <h2 class="title">Certifications</h2>
-  <p class="lead">Five Microsoft credentials so far, each backed by shipped work.</p>
+<div class="section-inner">
+  <header class="section-head">
+    <span class="section-label">[Certifications]</span>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-lead">Microsoft credentials — each opens the official Learn verification page.</p>
+  </header>
 
-  <div class="cert-list">
+  <div class="cert-grid">
     {% for cert in site.data.certifications %}
-    <article class="cert-card">
-      <p class="cert-issuer">Microsoft Certified</p>
-      <h3 class="cert-name">{{ cert.name }}</h3>
+    <a class="cert-card" href="{{ cert.url }}" target="_blank" rel="noopener noreferrer" data-lenses="{{ cert.lenses | join: ' ' }}" data-track="cert_click" data-track-label="{{ cert.code }}">
+      <div class="cert-top">
+        <span class="cert-issuer">Microsoft Certified</span>
+        <span class="cert-verified">Verified</span>
+      </div>
+      <h3 class="cert-name">{{ cert.short }}</h3>
       <p class="cert-code">{{ cert.code }}</p>
       <p class="cert-blurb">{{ cert.blurb }}</p>
-      <p class="cert-applied"><b>Applied in</b> {{ cert.applied }}</p>
-    </article>
+    </a>
     {% endfor %}
-
-    <article class="cert-card cert-soon">
-      <p class="cert-issuer">In progress</p>
-      <h3 class="cert-name">More coming soon</h3>
-      <p class="cert-blurb">I'm working on additional certifications right now. Check back, or get in touch to hear what's next.</p>
-    </article>
   </div>
 </div>

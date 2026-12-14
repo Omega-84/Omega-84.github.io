@@ -1,0 +1,18 @@
+<section class="lens" id="lens" aria-label="Role focus">
+  <div class="lens-inner">
+    <p class="lens-label">[Role focus]</p>
+    <div class="lens-pills" role="tablist" aria-label="Filter portfolio by role">
+      {% for item in site.data.lens %}
+      <button type="button"
+        class="lens-pill{% if item.id == 'all' %} is-active{% endif %}"
+        role="tab"
+        data-lens="{{ item.id }}"
+        aria-selected="{% if item.id == 'all' %}true{% else %}false{% endif %}">{{ item.label }}</button>
+      {% endfor %}
+    </div>
+    <p class="lens-blurb" id="lens-blurb">{{ site.data.lens[0].blurb }}</p>
+  </div>
+</section>
+<script type="application/json" id="lens-data">
+{{ site.data.lens | jsonify }}
+</script>

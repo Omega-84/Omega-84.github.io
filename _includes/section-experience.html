@@ -1,46 +1,41 @@
-<div class="panel-body">
-  <h2 class="title">Experience</h2>
-  <p class="subtitle">
-    The full history is in my
-    <a href="{{site.cv_download_link}}" target="_blank" rel="noreferrer" data-track="resume_click">curriculum vitae</a>.
-  </p>
+<div class="section-inner">
+  <header class="section-head">
+    <span class="section-label">[Experience]</span>
+    <h2 class="section-title">Experience</h2>
+    <p class="section-lead">
+      Impact on the page —
+      <a href="{{ site.cv_download_link | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer" data-track="resume_click">full CV as PDF</a>.
+    </p>
+  </header>
 
   {% assign experience = site.data.timeline | where: "type", "experience" %}
-
-  <div class="commit-graph">
+  <ol class="timeline">
     {% for event in experience %}
-    <div class="commit">
-      <div class="graph-rail">
-        <span class="graph-line"></span>
-        <span class="graph-node node-brass"></span>
-      </div>
-      <div class="commit-content">
-        <div class="commit-line">
-          <span class="commit-subject">
-            <a href="{{event.title-url}}" target="_blank" rel="noreferrer">{{event.subtitle}} @ {{event.title}}</a>
-          </span>
-          <span class="commit-date">{{event.date}}</span>
+    <li class="timeline-item" data-lenses="{{ event.lenses | join: ' ' }}">
+      <div class="timeline-rail" aria-hidden="true"></div>
+      <div class="timeline-card">
+        <div class="timeline-top">
+          <h3 class="timeline-role">
+            <a href="{{ event.title-url }}" target="_blank" rel="noopener noreferrer">{{ event.subtitle }} · {{ event.title }}</a>
+          </h3>
+          <time class="timeline-date">{{ event.date }}</time>
         </div>
+        {% if event.bullets %}
+        <ul class="timeline-bullets">
+          {% for bullet in event.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
         {% if event.tags %}
-        <div class="commit-tags">
+        <div class="token-row">
           {% for tag in event.tags %}
-          <span class="tag-token">{{tag.tag}}</span>
+          <span class="token">{{ tag.tag }}</span>
           {% endfor %}
         </div>
         {% endif %}
       </div>
-    </div>
+    </li>
     {% endfor %}
-
-    <div class="commit branch-divider">
-      <div class="graph-rail">
-        <svg class="branch-curve" viewBox="0 0 52 56" preserveAspectRatio="none">
-          <path d="M15,0 C15,28 37,28 37,56" />
-        </svg>
-      </div>
-      <div class="commit-content">
-        <button type="button" class="branch-link" data-open="education">Education branch &rarr;</button>
-      </div>
-    </div>
-  </div>
+  </ol>
 </div>

@@ -1,87 +1,108 @@
 - title: Humanitarians AI
   title-url: https://humanitarians.ai/
-  date: February 2026 - Present
+  date: February 2026 – Present
   subtitle: AI Engineer
   type: experience
+  lenses: [ai, de]
   tags:
     - tag: Python
     - tag: CrewAI
     - tag: LangChain
     - tag: Gemini
     - tag: RAG
+  bullets:
+    - Developed Python pipelines that turned 30+ source documents into 340+ structured MDX files, improving AI content ingestion throughput by 40%
+    - Designed 5 response guardrails with NLP/LLM techniques, cutting AI tutor hallucinations by 60%
+    - Built a CrewAI multi-agent research workflow that reduced public-dataset research time by 80%
 
 - title: Northeastern University
   title-url: https://www.northeastern.edu/
-  date: September 2024 - December 2025
+  date: September 2025 – December 2025
   subtitle: Graduate Teaching Assistant
   logo: northeastern.png
   type: experience
+  lenses: [de, bi, ai]
   tags:
     - tag: Python
     - tag: SQL
     - tag: R
-    - tag: Gemini
-    - tag: Claude
-    - tag: BigQuery
     - tag: Snowflake
+    - tag: BigQuery
+  bullets:
+    - Trained 90+ graduate students on R and LLM integration (Gemini, Claude) with top instructor ratings
+    - Built Advanced SQL curriculum covering window functions, CTEs, indexing, and query optimization
+    - Cut grading turnaround by 60% with Python scripts that automated assignment evaluation
 
 - title: Board Americas
   title-url: https://www.board.com/
-  date: June 2025 - August 2025
+  date: June 2025 – August 2025
   subtitle: Analytics Consultant Intern
   logo: board.png
   type: experience
+  lenses: [bi, de]
   tags:
     - tag: Board ERP
     - tag: FP&A
     - tag: Data Modeling
     - tag: ETL
+  bullets:
+    - Built FP&A and HR planning apps on Board ERP, enabling self-service reporting for 7+ finance stakeholders
+    - Reduced client planning timelines by 35% across 3 engagements by replacing Excel workflows with automated consolidation
+    - Designed 3+ relational data models and 10+ ETL pipelines across 2 countries
 
 - title: Varahe Analytics
   title-url: https://varahe.com/
-  date: March 2024 - June 2024
+  date: March 2024 – June 2024
   subtitle: Data Engineer
   logo: varahe.png
   type: experience
+  lenses: [de, bi]
   tags:
     - tag: Python
     - tag: AWS
     - tag: PostgreSQL
     - tag: MongoDB
     - tag: Tableau
-    - tag: Selenium
+  bullets:
+    - Cut ETL processing time by 35% and error rate by 80% by refactoring legacy Python pipelines
+    - Reduced manual data entry by 70% with a cloud attendance system on Python, AWS S3, and EC2
+    - Built a Tableau dashboard across 19K+ polling stations that informed outreach across 12+ constituencies
 
 - title: Paisabazaar
   title-url: https://www.paisabazaar.com/
-  date: February 2022 - March 2024
+  date: February 2022 – March 2024
   subtitle: Data Scientist
   logo: paisabazaar.png
   type: experience
+  lenses: [ds, bi, de]
   tags:
     - tag: Python
     - tag: XGBoost
     - tag: CatBoost
     - tag: PySpark
-    - tag: Hive
-    - tag: Power BI
+    - tag: Tableau
+  bullets:
+    - Scaled a credit product from $1.2M to $11M ARR in 3 months as sole analytics owner
+    - Lifted customer acquisition 28% and cut loan defaults 32% with XGBoost and CatBoost models on 500K+ samples
+    - Processed 30M+ daily bureau records and built PySpark marts serving 15+ downstream stakeholders
 
 - title: Northeastern University
   title-url: https://www.northeastern.edu/
-  date: September 2024 - December 2025
+  date: September 2024 – December 2025
   subtitle: M.S. Business Analytics (GPA 3.8)
   logo: northeastern.png
   type: education
 
 - title: Indira Gandhi National Open University
   title-url: https://www.ignou.ac.in/
-  date: August 2022 - August 2023
+  date: August 2022 – August 2023
   subtitle: PG Diploma Computer Science
   logo: ignou.png
   type: education
 
 - title: University of Delhi
   title-url: https://www.du.ac.in/
-  date: July 2018 - July 2021
+  date: July 2018 – July 2021
   subtitle: B.Sc. Physics
   logo: delhi.png
   type: education

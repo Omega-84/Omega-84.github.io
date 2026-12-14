@@ -1,229 +1,109 @@
 {% if site.show_projects %}
-<div class="panel-body">
-  <h2 class="title">Projects</h2>
+<div class="section-inner">
+  <header class="section-head">
+    <span class="section-label">[Projects]</span>
+    <h2 class="section-title">Projects</h2>
+    <p class="section-lead">Three flagships that prove production depth — then more work by filter.</p>
+  </header>
 
-  <!-- Project Filter Tabs -->
-  <div class="project-filters">
-    <button class="filter-btn active" data-filter="all">All</button>
-    <button class="filter-btn" data-filter="ml">Machine learning</button>
-    <button class="filter-btn" data-filter="data">Data engineering</button>
-    <button class="filter-btn" data-filter="analytics">Analytics</button>
-    <button class="filter-btn filter-btn--demo" data-filter="demo">&#9654; Live demos</button>
+  <div class="flagships">
+    {% assign flagships = site.data.projects | where: "flagship", true %}
+    {% for project in flagships %}
+    <article class="flagship-card" data-lenses="{{ project.lenses | join: ' ' }}" data-category="{{ project.category }}"{% if project.demo %} data-demo="true"{% endif %}>
+      {% if project.image %}
+      <div class="flagship-media">
+        {% if project.image_type == "video" %}
+        <video
+          class="flagship-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="{{ project.image_poster | prepend: site.baseurl }}"
+          aria-label="{{ project.name }} architecture walkthrough">
+          <source src="{{ project.image | prepend: site.baseurl }}" type="video/mp4">
+        </video>
+        {% else %}
+        <img src="{{ project.image | prepend: site.baseurl }}" alt="" loading="lazy" decoding="async" width="640" height="360">
+        {% endif %}
+      </div>
+      {% endif %}
+      <div class="flagship-body">
+        <div class="flagship-meta">
+          {% for lens in project.lenses %}
+          <span class="chip chip-lens">{{ lens | upcase }}</span>
+          {% endfor %}
+          {% if project.demo %}<span class="chip chip-demo">Live demo</span>{% endif %}
+        </div>
+        <h3 class="flagship-title">{{ project.name }}</h3>
+        <p class="flagship-problem">{{ project.problem }}</p>
+        <ul class="flagship-bullets">
+          {% for bullet in project.bullets %}
+          <li>{{ bullet }}</li>
+          {% endfor %}
+        </ul>
+        <div class="token-row">
+          {% for tag in project.tags %}
+          <span class="token">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        <div class="flagship-links">
+          {% if project.github %}
+          <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer">View code</a>
+          {% endif %}
+          {% if project.demo %}
+          <a class="link-demo" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer" data-track="demo_click" data-track-label="{{ project.id }}">Live demo</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
   </div>
 
-  <div class="projects-listing">
-
-    <!-- OtakuLens — Anime Analytics Pipeline — FEATURED -->
-    <div class="file-row" data-demo="true" data-category="data">
-      <div class="file-row-head">
-        <span class="file-name featured">OtakuLens: Anime Analytics Pipeline</span>
-        <span class="demo-badge">&#9654; Live demo</span>
-        <span class="file-featured-tag">Featured</span>
-      </div>
-      <p class="file-desc">Batch ELT pipeline ingesting metadata for 500+ anime titles from MyAnimeList via Jikan API into GCS and BigQuery. Multi-layer Bruin transformations with @daily orchestration, semantic recommendations via sentence-transformers, and Bruin AI data analyst (MCP + Claude Code).</p>
-      <div class="file-meta-row">
-        <span class="tag-token">Bruin</span>
-        <span class="tag-token">BigQuery</span>
-        <span class="tag-token">Terraform</span>
-        <span class="tag-token">Streamlit</span>
-        <span class="tag-token">DuckDB</span>
-      </div>
-      <div class="file-impact-row">
-        <span>500+ anime titles</span>
-        <span>live dashboard</span>
-      </div>
-      <div class="file-links">
-        <a href="https://github.com/Omega-84/mal-data-pipeline" target="_blank" rel="noreferrer">View code</a>
-        <a href="https://mal-data-pipeline-zprefllqfdr4htgqq6ggdq.streamlit.app/" target="_blank" rel="noreferrer" class="link-demo" data-track="demo_click" data-track-label="live_demo">&#9654; Live demo</a>
-      </div>
+  <div class="more-projects">
+    <h3 class="more-title">More projects</h3>
+    <div class="project-filters" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="ml">Machine learning</button>
+      <button type="button" class="filter-btn" data-filter="data">Data engineering</button>
+      <button type="button" class="filter-btn" data-filter="analytics">Analytics</button>
+      <button type="button" class="filter-btn" data-filter="demo">Live demos</button>
     </div>
 
-    <!-- Crypto Market Analytics Pipeline -->
-    <div class="file-row" data-category="data">
-      <div class="file-row-head">
-        <span class="file-name">Crypto Market Analytics Pipeline</span>
-      </div>
-      <p class="file-desc">Automated daily ingestion of 2,000+ cryptocurrencies and 1,100+ exchanges across 8 entities via Azure Functions, running a 7-stage Fabric pipeline. Fixed idempotency and metadata-sync bugs across dbt SCD Type 2 medallion layers, eliminating up to 4x row duplication and silent daily load loss.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">Microsoft Fabric</span>
-        <span class="tag-token">PySpark</span>
-        <span class="tag-token">dbt</span>
-        <span class="tag-token">Azure Functions</span>
-      </div>
-      <div class="file-impact-row">
-        <span>2,000+ cryptos, 1,100+ exchanges</span>
-        <span>pipeline runs in &lt;15 min</span>
-      </div>
+    <div class="project-rows">
+      {% assign others = site.data.projects | where_exp: "p", "p.flagship != true" %}
+      {% for project in others %}
+      <article class="project-row" data-lenses="{{ project.lenses | join: ' ' }}" data-category="{{ project.category }}"{% if project.demo %} data-demo="true"{% endif %}>
+        <div class="project-row-main">
+          <h4 class="project-row-title">{{ project.name }}</h4>
+          <p class="project-row-desc">{{ project.descr }}</p>
+          <div class="token-row">
+            {% for tag in project.tags %}
+            <span class="token">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          {% if project.impact %}
+          <div class="impact-row">
+            {% for item in project.impact %}
+            <span>{{ item }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <div class="project-row-links">
+          {% if project.github %}
+          <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer">Code</a>
+          {% elsif project.private %}
+          <span class="muted">Private</span>
+          {% endif %}
+          {% if project.demo %}
+          <a class="link-demo" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer" data-track="demo_click" data-track-label="{{ project.id }}">Demo</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
     </div>
-
-    <!-- Healthcare Provider Fraud Detection -->
-    <div class="file-row" data-category="ml">
-      <div class="file-row-head">
-        <span class="file-name">Healthcare Fraud Detection</span>
-      </div>
-      <p class="file-desc">End-to-end ML pipeline for Medicare fraud detection across 5,400+ providers. Engineered 44 predictive features, Optuna hyperparameter tuning, FastAPI + Gradio UI, and CI/CD to AWS ECS Fargate.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">XGBoost</span>
-        <span class="tag-token">FastAPI</span>
-        <span class="tag-token">AWS ECS</span>
-        <span class="tag-token">MLflow</span>
-        <span class="tag-token">Docker</span>
-      </div>
-      <div class="file-impact-row">
-        <span>95.5% ROC-AUC</span>
-        <span>88% recall</span>
-      </div>
-      <div class="file-links">
-        <a href="https://github.com/Omega-84/Healthcare_Provider_Fraud" target="_blank" rel="noreferrer">View code</a>
-      </div>
-    </div>
-
-    <!-- NYC Taxi Data Pipeline -->
-    <div class="file-row" data-category="data">
-      <div class="file-row-head">
-        <span class="file-name">NYC Taxi Data Pipeline</span>
-      </div>
-      <p class="file-desc">Ingested 20M+ taxi trip records into GCS and BigQuery. Provisioned GCP infrastructure with Terraform, built 10+ Kestra workflow orchestrations, and developed dbt models for analytics-ready schemas.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">GCP</span>
-        <span class="tag-token">Terraform</span>
-        <span class="tag-token">dbt</span>
-        <span class="tag-token">Airflow</span>
-        <span class="tag-token">Kestra</span>
-      </div>
-      <div class="file-impact-row">
-        <span>20M+ records</span>
-        <span>91% query cost reduction</span>
-      </div>
-      <div class="file-links">
-        <a href="https://github.com/Omega-84/de-zoomcamp" target="_blank" rel="noreferrer">View code</a>
-      </div>
-    </div>
-
-    <!-- Insurance Cross-Sell -->
-    <div class="file-row" data-category="ml">
-      <div class="file-row-head">
-        <span class="file-name">Insurance Cross-Sell Prediction</span>
-      </div>
-      <p class="file-desc">LightGBM classification model on 380K customer records with SMOTE for class imbalance. Applied SHAP for model interpretation, identifying key predictors of purchase intent.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">LightGBM</span>
-        <span class="tag-token">SHAP</span>
-        <span class="tag-token">Scikit-learn</span>
-      </div>
-      <div class="file-impact-row">
-        <span>85% AUC</span>
-        <span>18% conversion lift</span>
-      </div>
-      <div class="file-links">
-        <a href="https://github.com/Omega-84/ML-Capstone-Insurance-Cross-Selling" target="_blank" rel="noreferrer">View code</a>
-      </div>
-    </div>
-
-    <!-- ETL Pipeline -->
-    <div class="file-row" data-category="data">
-      <div class="file-row-head">
-        <span class="file-name">ETL Pipeline Orchestration</span>
-      </div>
-      <p class="file-desc">Scalable ETL pipeline using Selenium + Pandas, storing 1000+ daily records in AWS S3. Automated with Airflow DAGs on EC2 with error handling and retry logic.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">Airflow</span>
-        <span class="tag-token">AWS S3</span>
-        <span class="tag-token">Selenium</span>
-      </div>
-      <div class="file-impact-row">
-        <span>99% reliability</span>
-        <span>daily auto-refresh</span>
-      </div>
-      <div class="file-links">
-        <a href="https://github.com/Omega-84/airflow_data_engg_project" target="_blank" rel="noreferrer">View code</a>
-      </div>
-    </div>
-
-    <!-- Supply Chain Optimization -->
-    <div class="file-row" data-demo="true" data-category="analytics">
-      <div class="file-row-head">
-        <span class="file-name">Supply Chain Optimizer</span>
-        <span class="demo-badge">&#9654; Live demo</span>
-      </div>
-      <p class="file-desc">Linear programming model using PuLP to optimize shipping across a 3-warehouse network. Interactive Streamlit dashboard with what-if analysis for scenario planning.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">PuLP</span>
-        <span class="tag-token">Streamlit</span>
-        <span class="tag-token">LP Optimization</span>
-      </div>
-      <div class="file-impact-row">
-        <span>25% cost reduction</span>
-        <span>3 warehouses</span>
-      </div>
-      <div class="file-links">
-        <a href="https://github.com/Omega-84/Supply-Chain-Optimization" target="_blank" rel="noreferrer">View code</a>
-        <a href="https://supply-chain-optimization-uhyppe8adkzncnuhzu8ugd.streamlit.app/" target="_blank" rel="noreferrer" class="link-demo" data-track="demo_click" data-track-label="live_demo">&#9654; Live demo</a>
-      </div>
-    </div>
-
-    <!-- Resume Tailoring -->
-    <div class="file-row" data-category="ml">
-      <div class="file-row-head">
-        <span class="file-name">Resume Tailoring Automation</span>
-      </div>
-      <p class="file-desc">Automated resume customization using Gemini API with keyword extraction and ATS optimization. End-to-end pipeline from JD parsing to PDF generation via LaTeX.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">Gemini API</span>
-        <span class="tag-token">LangChain</span>
-        <span class="tag-token">LaTeX</span>
-      </div>
-      <div class="file-impact-row">
-        <span>90% time saved</span>
-        <span>AI-powered</span>
-      </div>
-      <div class="file-links">
-        <span class="file-link-private">Private repo</span>
-      </div>
-    </div>
-
-    <!-- Movie Recommendation -->
-    <div class="file-row" data-demo="true" data-category="ml">
-      <div class="file-row-head">
-        <span class="file-name">Movie Recommendation System</span>
-        <span class="demo-badge">&#9654; Live demo</span>
-      </div>
-      <p class="file-desc">Content-based engine using KNN with cosine similarity on sparse feature vectors from 3000+ movies. Dockerized Streamlit app with CI/CD via GitHub Actions and TMDB API integration.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">Scikit-learn</span>
-        <span class="tag-token">Docker</span>
-        <span class="tag-token">TMDB API</span>
-      </div>
-      <div class="file-impact-row">
-        <span>3000+ movies</span>
-        <span>CI/CD deployed</span>
-      </div>
-      <div class="file-links">
-        <a href="https://github.com/Omega-84/Movie-Recommendation-Project" target="_blank" rel="noreferrer">View code</a>
-        <a href="https://omega-84-movie-recommendation-project-app-sblpal.streamlit.app/" target="_blank" rel="noreferrer" class="link-demo" data-track="demo_click" data-track-label="live_demo">&#9654; Live demo</a>
-      </div>
-    </div>
-
-    <!-- Inventory Optimization -->
-    <div class="file-row" data-category="analytics">
-      <div class="file-row-head">
-        <span class="file-name">Inventory Optimization Forecasting</span>
-      </div>
-      <p class="file-desc">12-week purchase order forecasting model for retail using ensemble SARIMA and Monte Carlo simulation. Risk-based reorder points across 508 ASINs with statistical validation.</p>
-      <div class="file-meta-row">
-        <span class="tag-token">SARIMA</span>
-        <span class="tag-token">Monte Carlo</span>
-        <span class="tag-token">Pandas</span>
-      </div>
-      <div class="file-impact-row">
-        <span>92% accuracy</span>
-        <span>35% fewer stockouts</span>
-      </div>
-      <div class="file-links">
-        <span class="file-link-private">Private repo</span>
-      </div>
-    </div>
-
   </div>
 </div>
 {% endif %}

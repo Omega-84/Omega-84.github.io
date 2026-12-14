@@ -1,0 +1,24 @@
+- id: languages
+  label: Languages
+  lenses: [all, de, ds, ai, bi]
+  items: [Python, SQL, R, PySpark, REST APIs]
+
+- id: mlai
+  label: Machine Learning & AI
+  lenses: [ai, ds]
+  items: [Scikit-learn, XGBoost, LightGBM, CatBoost, PyTorch, HuggingFace, LangChain, CrewAI, RAG, Microsoft Foundry]
+
+- id: cloud
+  label: Cloud & Data Engineering
+  lenses: [de, bi]
+  items: [AWS, GCP, Azure, Microsoft Fabric, Terraform, Snowflake, Databricks, dbt, Airflow, Hive]
+
+- id: analytics
+  label: Analytics & BI
+  lenses: [bi, ds]
+  items: [Tableau, Power BI, Looker, Matplotlib, Seaborn, Alteryx]
+
+- id: tools
+  label: Tools & MLOps
+  lenses: [all, de, ai]
+  items: [Git, Docker, FastAPI, MLflow, GitHub Actions, Jupyter, Streamlit, Board ERP]

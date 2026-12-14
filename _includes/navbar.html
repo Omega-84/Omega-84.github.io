@@ -1,16 +1,21 @@
-<nav class="navbar">
-  <div class="navbar-container">
-    <a href="#" class="navbar-brand">Varun Nayyar</a>
-    <button class="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false">
-      <span class="hamburger"></span>
-    </button>
-    <ul class="navbar-menu">
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#certifications">Certifications</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact" class="nav-cta">Contact</a></li>
-    </ul>
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#main" class="navbar-brand">{{ site.username }}</a>
+    <div class="navbar-end">
+      <ul class="navbar-menu" id="navbar-menu">
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certs</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="{{ site.cv_download_link | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer" data-track="resume_click">Resume</a></li>
+        <li><a class="btn btn-primary btn-sm nav-cta" href="mailto:{{ site.email }}" data-track="contact_click" data-track-label="nav_email">Email</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <button type="button" class="navbar-toggle" id="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span class="hamburger"></span>
+        </button>
+      </div>
+    </div>
   </div>
 </nav>

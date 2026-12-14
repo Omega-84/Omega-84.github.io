@@ -1,0 +1,19 @@
+- id: all
+  label: All
+  blurb: End-to-end data & AI — pipelines, models, agents, and self-service analytics.
+
+- id: de
+  label: Data Eng
+  blurb: Idempotent ELT, medallion warehouses, orchestration, and cloud infra.
+
+- id: ai
+  label: AI Eng
+  blurb: LLM apps, RAG and guardrails, agents, and evaluation for production use.
+
+- id: ds
+  label: Data Science
+  blurb: Classification and propensity models, feature work, and measurable business lift.
+
+- id: bi
+  label: BI / Analytics
+  blurb: Semantic models, Power BI and Tableau, and decision-ready reporting.

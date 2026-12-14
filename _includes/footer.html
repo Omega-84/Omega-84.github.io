@@ -1,19 +1,23 @@
-<footer class="footer">
-  <div class="footer-links">
-    <a href="#experience">Experience</a>
-    <span class="footer-divider">&middot;</span>
-    <a href="#projects">Projects</a>
-    <span class="footer-divider">&middot;</span>
-    <a href="#certifications">Certifications</a>
-    <span class="footer-divider">&middot;</span>
-    <a href="#contact">Contact</a>
-  </div>
-  <p>Built in Boston, MA &middot; &copy; 2026 {{site.username}}</p>
-</footer>
+<div class="footer-wrapper">
+  <footer class="footer-panel">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#education">Education</a>
+        <a href="mailto:{{ site.email }}">Email</a>
+      </div>
+      <p class="footer-copy">Built in Boston, MA · &copy; {{ 'now' | date: "%Y" }} {{ site.username }}</p>
+      <p class="footer-status">
+        <span class="footer-status-dot" aria-hidden="true"></span>
+        [ALL SYSTEMS OPERATIONAL]
+      </p>
+    </div>
+  </footer>
+</div>
 
-<!-- Google Analytics 4 -->
 {% if site.google-analytics.id and site.google-analytics.id != "" %}
-<!-- Global site tag (gtag.js) - Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google-analytics.id }}"></script>
 <script>
   var dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -22,9 +26,14 @@
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', '{{ site.google-analytics.id }}', {
-      'anonymize_ip': true,
-      'cookie_flags': 'SameSite=None;Secure'
+      anonymize_ip: true,
+      cookie_flags: 'SameSite=None;Secure'
     });
   }
+  function track(name, params) {
+    if (typeof gtag === 'function') gtag('event', name, params || {});
+  }
 </script>
+{% else %}
+<script>function track() {}</script>
 {% endif %}

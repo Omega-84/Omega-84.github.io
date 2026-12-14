@@ -1,93 +1,124 @@
-- name: Healthcare Provider Fraud Detection
-  descr: "Developed end-to-end ML pipeline for Medicare fraud detection across 5,400+ healthcare providers, achieving 95.5% ROC-AUC and 88% recall using XGBoost. Engineered 44 predictive features, implemented Optuna hyperparameter optimization, and deployed to AWS ECS Fargate with CI/CD via GitHub Actions."
+- id: crypto
+  name: Crypto Market Analytics Platform
+  flagship: true
+  category: data
+  lenses: [de, bi, ai]
+  image: /assets/gif/architecture_flow.mp4
+  image_poster: /assets/gif/architecture_flow-poster.jpg
+  image_type: video
+  problem: Daily market data across thousands of coins and exchanges needed a reliable medallion warehouse, BI layer, and safe natural-language SQL access.
+  bullets:
+    - Idempotent Azure Function + ADF ingestion for 2,000+ cryptocurrencies and 1,100+ exchanges into ADLS Gen2
+    - 7-stage Fabric pipeline (~15 min) with PySpark Bronze, dbt SCD Type 2 Silver/Gold, and Direct Lake Power BI
+    - SQUEKY LangChain NL-to-SQL agent on Gemini with read-only DuckDB guardrails and LangSmith tracing
+  tags: [Microsoft Fabric, dbt, PySpark, Azure Functions, Power BI, LangChain]
+  github: https://github.com/Omega-84/crypto-analysis
+  demo:
+
+- id: healthcare
+  name: Healthcare Fraud Detection Engine
+  flagship: true
+  category: ml
+  lenses: [ds, ai]
+  image: /assets/img/projects/healthcare-fraud.png
+  problem: Medicare programs need high-recall provider fraud detection that can ship as a real service, not a notebook.
+  bullets:
+    - XGBoost classifier with 44 features and Optuna tuning — 95.5% ROC-AUC, 88% recall across 5,400+ providers
+    - Flagged $85M in potential fraudulent claims on held-out test data
+    - Production FastAPI + Gradio stack on AWS ECS Fargate with MLflow and GitHub Actions CI/CD
+  tags: [XGBoost, FastAPI, AWS ECS, MLflow, Docker, Optuna]
   github: https://github.com/Omega-84/Healthcare_Provider_Fraud
-  tags:
-    - tag: Python
-    - tag: XGBoost
-    - tag: FastAPI
-    - tag: Docker
-    - tag: AWS ECS
-    - tag: MLflow
 
-- name: NYC Taxi Data Pipeline
-  descr: "Ingested 20M+ NYC taxi trip records into GCS and BigQuery using automated Python pipelines. Reduced BigQuery query costs by 91% through partitioning/clustering. Designed 10+ Kestra workflow orchestrations and provisioned GCP infrastructure with Terraform. Built dbt models for analytics-ready schemas."
-  github: https://github.com/Omega-84/de-zoomcamp
-  tags:
-    - tag: Python
-    - tag: Docker
-    - tag: Terraform
-    - tag: GCP
-    - tag: BigQuery
-    - tag: dbt
-    - tag: Airflow
-    - tag: Kestra
+- id: supply-chain
+  name: Supply Chain Network Optimizer
+  flagship: true
+  category: analytics
+  lenses: [bi, ds]
+  image: /assets/img/projects/supply-chain.jpg
+  problem: Analysts needed an interactive way to minimize shipping cost across warehouses, products, and customers.
+  bullets:
+    - PuLP linear program achieving ~25% average cost reduction vs worst-case routing
+    - Streamlit what-if dashboard with configurable demand/cost matrices and scenario comparison
+    - Live demo for business-analyst style exploration
+  tags: [PuLP, Streamlit, LP Optimization, Pandas]
+  github: https://github.com/Omega-84/Supply-Chain-Optimization
+  demo: https://supply-chain-optimization-uhyppe8adkzncnuhzu8ugd.streamlit.app/
 
-- name: OtakuLens — Anime Analytics Pipeline
-  descr: "Batch ELT pipeline ingesting metadata for 500+ anime titles from MyAnimeList via Jikan API into GCS and BigQuery. Orchestrated multi-layer Bruin transformations (staging → intermediate → mart) with @daily schedule provisioned via Terraform. Served via Streamlit with semantic anime recommendations powered by sentence-transformers embeddings and a Bruin AI data analyst (MCP + Claude Code)."
+- id: otakulens
+  name: OtakuLens — Anime Analytics Pipeline
+  flagship: false
+  category: data
+  lenses: [de, ai]
+  image: /assets/img/projects/otakulens.png
+  descr: Batch ELT for 500+ anime titles into GCS/BigQuery with Bruin orchestration, Terraform, and a Streamlit semantic recommender.
+  tags: [Bruin, BigQuery, Terraform, Streamlit, DuckDB]
   github: https://github.com/Omega-84/mal-data-pipeline
   demo: https://mal-data-pipeline-zprefllqfdr4htgqq6ggdq.streamlit.app/
-  tags:
-    - tag: Python
-    - tag: Bruin
-    - tag: GCP
-    - tag: BigQuery
-    - tag: Terraform
-    - tag: Streamlit
-    - tag: DuckDB
-    - tag: sentence-transformers
+  impact: [500+ titles, live dashboard]
 
-- name: Insurance Cross-Sell Prediction System
-  descr: "Built LightGBM classification model achieving 85% AUC on 380K customer records to predict vehicle insurance cross-sell potential. Applied SHAP for model interpretation, identifying key predictors. Improved cross-sell conversion rates by 18%."
+- id: nyc-taxi
+  name: NYC Taxi Data Pipeline
+  flagship: false
+  category: data
+  lenses: [de]
+  image: /assets/img/projects/nyc-taxi.png
+  descr: End-to-end lake/warehouse for 20M+ taxi trips on GCP with Terraform, Airflow/Kestra, and dbt — 91% query cost reduction.
+  tags: [GCP, Terraform, dbt, Airflow, BigQuery]
+  github: https://github.com/Omega-84/de-zoomcamp
+  impact: [20M+ records, 91% cost cut]
+
+- id: insurance
+  name: Insurance Cross-Sell Prediction
+  flagship: false
+  category: ml
+  lenses: [ds]
+  image: /assets/img/projects/insurance.jpg
+  descr: LightGBM/CatBoost propensity models on 381K policyholders with SHAP — 2.55x lift over random outreach.
+  tags: [LightGBM, CatBoost, SHAP, Scikit-learn]
   github: https://github.com/Omega-84/ML-Capstone-Insurance-Cross-Selling
-  tags:
-    - tag: Python
-    - tag: LightGBM
-    - tag: Scikit-learn
-    - tag: SHAP
-    - tag: Pandas
+  impact: [84.5% ROC-AUC, 2.55x lift]
 
-- name: ETL Pipeline Orchestration
-  descr: "Built scalable ETL pipeline using Selenium for web scraping and Pandas for processing, storing 1000+ daily records in AWS S3. Automated with Apache Airflow DAGs on EC2 with error handling and retry logic, achieving 99% pipeline reliability over 3 months."
+- id: etl
+  name: ETL Pipeline Orchestration
+  flagship: false
+  category: data
+  lenses: [de]
+  image: /assets/img/projects/etl.jpg
+  descr: Selenium + Pandas ETL to S3 with Airflow on EC2 — 99% reliability and daily auto-refresh.
+  tags: [Airflow, AWS S3, Selenium]
   github: https://github.com/Omega-84/airflow_data_engg_project
-  tags:
-    - tag: Python
-    - tag: AWS S3
-    - tag: AWS EC2
-    - tag: Apache Airflow
-    - tag: Selenium
+  impact: [99% reliability]
 
-- name: Warehouse Network Supply Chain Optimization
-  descr: "Developed linear programming model using PuLP to optimize shipping costs across 3-warehouse network, achieving 25% cost reduction. Created interactive Streamlit dashboard with what-if analysis for scenario planning."
-  github: https://github.com/Omega-84/Supply-Chain-Optimization
-  tags:
-    - tag: Python
-    - tag: PuLP
-    - tag: Streamlit
-    - tag: Optimization
+- id: resume
+  name: ResuMy — AI Resume Tailoring
+  flagship: false
+  category: ml
+  lenses: [ai]
+  image: /assets/img/projects/resume.jpg
+  descr: Gemini + Playwright + LaTeX pipeline that cuts manual resume tailoring time by ~90%.
+  tags: [Gemini API, LangChain, LaTeX, Streamlit]
+  private: true
+  impact: [90% time saved]
 
-- name: Resume Tailoring Automation System
-  descr: "Built automated resume tailoring system using Gemini API to customize resumes against job descriptions with keyword optimization. Created end-to-end pipeline from JD parsing to PDF generation using Python and LaTeX, reducing manual tailoring time by 90%."
-  tags:
-    - tag: Python
-    - tag: Streamlit
-    - tag: Gemini API
-    - tag: LangChain
-    - tag: LaTeX
-
-- name: Movie Recommendation System
-  descr: "Built content-based recommendation engine using cosine similarity on binary-sparse vectors for genre, actor, and director features from 3000+ movie dataset. Deployed Dockerized Streamlit app with CI/CD via GitHub Actions, integrating TMDB API for real-time poster display."
+- id: movie
+  name: Movie Recommendation System
+  flagship: false
+  category: ml
+  lenses: [ds, ai]
+  image: /assets/img/projects/movie.jpg
+  descr: Content-based KNN recommender over 3,000+ movies with Dockerized Streamlit and GitHub Actions CI/CD.
+  tags: [Scikit-learn, Docker, TMDB API, Streamlit]
   github: https://github.com/Omega-84/Movie-Recommendation-Project
-  tags:
-    - tag: Python
-    - tag: Streamlit
-    - tag: Scikit-learn
-    - tag: Docker
-    - tag: TMDB API
+  demo: https://omega-84-movie-recommendation-project-app-sblpal.streamlit.app/
+  impact: [3000+ movies, CI/CD]
 
-- name: Inventory Optimization Forecasting Model
-  descr: "Developed 12-week purchase order forecasting model for retail chain with 92% accuracy across 508 ASINs. Implemented Monte Carlo simulation for stochastic inventory modeling, reducing stockouts by 35%. Conducted EDA revealing 97% seasonal decline pattern."
-  tags:
-    - tag: Python
-    - tag: SARIMA
-    - tag: Monte Carlo
-    - tag: Pandas
+- id: inventory
+  name: Inventory Optimization Forecasting
+  flagship: false
+  category: analytics
+  lenses: [bi, ds]
+  image: /assets/img/projects/inventory.jpg
+  descr: Stochastic inventory simulation across 500+ SKUs with P80 strategy cutting stockout risk ~64%.
+  tags: [SARIMA, Monte Carlo, Pandas]
+  private: true
+  impact: [64% less stockout risk]

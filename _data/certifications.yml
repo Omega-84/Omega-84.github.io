@@ -2,33 +2,43 @@
   name: Fabric Data Engineer Associate
   short: Fabric Data Engineer
   code: DP-700
-  blurb: Data engineering on Microsoft Fabric, covering lakehouses, pipelines, Spark and warehouse workloads.
-  applied: Crypto Market Analytics Pipeline, a 7-stage Fabric pipeline with dbt medallion layers.
+  url: https://learn.microsoft.com/api/credentials/share/en-us/VarunNayyar-9665/FDE02AD9C3234B1C?sharingId=1FC62F7083E7CBF6
+  blurb: Data engineering on Microsoft Fabric — lakehouses, pipelines, Spark, and warehouses.
+  applied: Crypto Market Analytics Platform — 7-stage Fabric pipeline with dbt medallion layers.
+  lenses: [de, bi]
 
 - title: "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)"
   name: Azure AI Apps and Agents Developer Associate
   short: Azure AI Apps & Agents
   code: AI-103
+  url: https://learn.microsoft.com/api/credentials/share/en-us/VarunNayyar-9665/CED6E86BC98005E5?sharingId=1FC62F7083E7CBF6
   blurb: Building AI applications and agents on Azure.
-  applied: Humanitarians AI, where I built guardrailed LLM tutors and CrewAI multi-agent pipelines with Gemini tool calling.
+  applied: Humanitarians AI — guardrailed LLM tutors and CrewAI multi-agent pipelines.
+  lenses: [ai]
 
 - title: "Microsoft Certified: SQL AI Developer Associate (DP-800)"
   name: SQL AI Developer Associate
   short: SQL AI Developer
   code: DP-800
-  blurb: Designing and developing AI-enabled database solutions on Microsoft SQL platforms, from T-SQL and security to CI/CD, embeddings and vectors.
-  applied: Teaching advanced SQL at Northeastern (window functions, CTEs, stored procedures, indexing) and the SQL layers of my Fabric and dbt pipelines.
+  url: https://learn.microsoft.com/api/credentials/share/en-us/VarunNayyar-9665/F8320DD93E8A808A?sharingId=1FC62F7083E7CBF6
+  blurb: AI-enabled SQL solutions — T-SQL, security, CI/CD, embeddings, and vectors.
+  applied: Advanced SQL curriculum at Northeastern and SQL layers of Fabric/dbt pipelines.
+  lenses: [de, ai, bi]
 
 - title: "Microsoft Certified: Fabric Analytics Engineer Associate (DP-600)"
   name: Fabric Analytics Engineer Associate
   short: Fabric Analytics Engineer
   code: DP-600
-  blurb: Designing and deploying analytics solutions on Microsoft Fabric, from lakehouses and warehouses to semantic models.
-  applied: The lakehouse, warehouse and semantic-model layers of my Fabric pipelines.
+  url: https://learn.microsoft.com/api/credentials/share/en-us/VarunNayyar-9665/4DFCCB9550752F?sharingId=1FC62F7083E7CBF6
+  blurb: Analytics on Fabric — lakehouses, warehouses, and semantic models.
+  applied: Lakehouse, warehouse, and semantic-model layers of Fabric pipelines.
+  lenses: [bi, de]
 
 - title: "Microsoft Certified: Power BI Data Analyst Associate (PL-300)"
   name: Power BI Data Analyst Associate
   short: Power BI Data Analyst
   code: PL-300
-  blurb: Preparing, modeling and visualizing data with Power BI, including DAX and report design for business users.
+  url: https://learn.microsoft.com/api/credentials/share/en-us/VarunNayyar-9665/2A190B7ED0CAE225?sharingId=1FC62F7083E7CBF6
+  blurb: Preparing, modeling, and visualizing data with Power BI and DAX.
   applied: Self-service dashboards at Paisabazaar that cut product decision time by 80%.
+  lenses: [bi]

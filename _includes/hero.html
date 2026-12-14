@@ -1,0 +1,43 @@
+<section class="hero" id="home" aria-label="Introduction">
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="hero-top">
+    <img class="hero-photo" src="{{ "/assets/img/headshot.jpg" | prepend: site.baseurl }}" alt="{{ site.username }}" width="240" height="240">
+    <div class="hero-copy">
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        {{ site.headline }} · Open to opportunities
+      </div>
+      <h1 class="display-headline hl-bright">{{ site.username }}</h1>
+      <p class="hero-tagline">{{ site.tagline }}</p>
+      <div class="hero-pills">
+        <span class="hero-pill">{{ site.availability }}</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="mailto:{{ site.email }}" data-track="contact_click" data-track-label="hero_email">Email me</a>
+        <a class="btn btn-secondary" href="{{ site.cv_download_link | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer" data-track="resume_click">Resume</a>
+        {% if site.linkedin_username %}
+        <a class="btn btn-text" href="https://www.linkedin.com/in/{{ site.linkedin_username }}" target="_blank" rel="noopener noreferrer" data-track="social_click" data-track-label="linkedin">LinkedIn</a>
+        {% endif %}
+        {% if site.github_username %}
+        <a class="btn btn-text" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer" data-track="social_click" data-track-label="github">GitHub</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-figures">
+    {% for fig in site.data.figures %}
+    {% if fig.href %}
+    <a class="figure{% if fig.kind %} figure--{{ fig.kind }}{% endif %}" href="{{ fig.href }}">
+      <span class="figure-value">{{ fig.value }}</span>
+      <span class="figure-label">{{ fig.label }}</span>
+    </a>
+    {% else %}
+    <div class="figure{% if fig.kind %} figure--{{ fig.kind }}{% endif %}">
+      <span class="figure-value">{{ fig.value }}</span>
+      <span class="figure-label">{{ fig.label }}</span>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>

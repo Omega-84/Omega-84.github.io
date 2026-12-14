@@ -10,3 +10,10 @@ vendor
 .jekyll-metadata
 .superpowers
 master_resume.txt
+
+# local-only / agent clutter
+Varun_Nayyar_Resume.pdf
+.claude/
+.tmp-*
+# large source gif — site serves mp4 + poster
+assets/gif/architecture_flow.gif

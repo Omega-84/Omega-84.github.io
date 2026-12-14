@@ -1,73 +1,20 @@
-<div class="panel-body">
-  <h2 class="title">Toolkit</h2>
+<div class="section-inner">
+  <header class="section-head">
+    <span class="section-label">[Skills]</span>
+    <h2 class="section-title">Skills</h2>
+    <p class="section-lead">Toolkit grouped by how hiring managers scan — lens highlights what matches.</p>
+  </header>
 
-  <div class="skills-listing">
-    <div class="skill-group">
-      <p class="skill-comment">Languages</p>
+  <div class="skills-grid">
+    {% for group in site.data.skills %}
+    <div class="skill-group" data-lenses="{{ group.lenses | join: ' ' }}">
+      <h3 class="skill-label">[{{ group.label }}]</h3>
       <div class="token-row">
-        <span class="token token-lavender">Python</span>
-        <span class="token">R</span>
-        <span class="token">SQL</span>
-        <span class="token">PySpark</span>
-        <span class="token">REST APIs</span>
+        {% for item in group.items %}
+        <span class="token">{{ item }}</span>
+        {% endfor %}
       </div>
     </div>
-
-    <div class="skill-group">
-      <p class="skill-comment">Machine Learning & AI</p>
-      <div class="token-row">
-        <span class="token token-peach">Scikit-learn</span>
-        <span class="token token-peach">XGBoost</span>
-        <span class="token">LightGBM</span>
-        <span class="token">CatBoost</span>
-        <span class="token">PyTorch</span>
-        <span class="token">HuggingFace</span>
-        <span class="token">LangChain</span>
-        <span class="token">CrewAI</span>
-        <span class="token">RAG</span>
-        <span class="token token-peach">Microsoft Foundry</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <p class="skill-comment">Cloud & Data Engineering</p>
-      <div class="token-row">
-        <span class="token token-lavender">AWS</span>
-        <span class="token token-lavender">GCP</span>
-        <span class="token token-peach">Azure</span>
-        <span class="token token-peach">Microsoft Fabric</span>
-        <span class="token">Terraform</span>
-        <span class="token">Snowflake</span>
-        <span class="token">Databricks</span>
-        <span class="token">dbt</span>
-        <span class="token">Airflow</span>
-        <span class="token">Hive</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <p class="skill-comment">Analytics & BI</p>
-      <div class="token-row">
-        <span class="token token-peach">Tableau</span>
-        <span class="token">Power BI</span>
-        <span class="token">Looker</span>
-        <span class="token">Matplotlib</span>
-        <span class="token">Seaborn</span>
-        <span class="token">Alteryx</span>
-      </div>
-    </div>
-
-    <div class="skill-group">
-      <p class="skill-comment">Tools</p>
-      <div class="token-row">
-        <span class="token">Git</span>
-        <span class="token">Docker</span>
-        <span class="token">FastAPI</span>
-        <span class="token">Jupyter</span>
-        <span class="token">VS Code</span>
-        <span class="token">Streamlit</span>
-        <span class="token">Board ERP</span>
-      </div>
-    </div>
+    {% endfor %}
   </div>
 </div>
